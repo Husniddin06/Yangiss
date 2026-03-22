@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VKMUSICX</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+
+body{
+background:#0a0a0f;
+color:white;
+font-family:Arial;
+margin:0;
+padding-bottom:120px;
+}
+
+header{
+text-align:center;
+padding:20px;
+}
+
+.logo{
+font-size:30px;
+color:#00f0ff;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+gap:15px;
+padding:20px;
+}
+
+.card{
+background:#111;
+border:1px solid #00f0ff;
+padding:15px;
+border-radius:10px;
+cursor:pointer;
+}
+
+.card:hover{
+background:#1a1a2e;
+}
+
+.player{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:black;
+padding:10px;
+}
+
+button{
+padding:10px;
+border:none;
+border-radius:10px;
+background:#00f0ff;
+color:black;
+}
+
+.premium{
+color:red;
+font-size:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1 class="logo">VKMUSICX</h1>
+<p>50+ русских треков</p>
+</header>
+
+<div class="grid" id="music"></div>
+
+<div class="player">
+<iframe id="player"
+width="100%"
+height="80"
+src=""
+frameborder="0"
+allow="autoplay"></iframe>
+</div>
+
+<script>
+
+const tracks = [
+
+{title:"Miyagi - Minor", youtube:"https://www.youtube.com/embed/6v2L2UGZJAM", premium:true},
+{title:"Miyagi - Captain", youtube:"https://www.youtube.com/embed/0Z9qkVhY0a8", premium:false},
+{title:"Morgenshtern - Cadillac", youtube:"https://www.youtube.com/embed/f4k6V6wJ2Y4", premium:false},
+{title:"Kizaru - Деньги", youtube:"https://www.youtube.com/embed/YbJOTdZBX1g", premium:true},
+{title:"Jony - Комета", youtube:"https://www.youtube.com/embed/yF6f0t6X6hY", premium:false},
+{title:"Xcho - Lambo", youtube:"https://www.youtube.com/embed/4oB9qY6Kq8g", premium:true},
+{title:"MACAN - Asphalt", youtube:"https://www.youtube.com/embed/kYw3kP1l8Zc", premium:false},
+{title:"Скриптонит - Положение", youtube:"https://www.youtube.com/embed/Mh4f9AYRCZY", premium:false},
+{title:"HammAli & Navai", youtube:"https://www.youtube.com/embed/q0HYkY9cJ0Q", premium:true},
+{title:"Egor Kreed", youtube:"https://www.youtube.com/embed/kc0cW0fQzOw", premium:false},
+
+{title:"Basta", youtube:"https://www.youtube.com/embed/2R0f6s1r2tY", premium:false},
+{title:"Timati", youtube:"https://www.youtube.com/embed/8l6fS8uZp7k", premium:false},
+{title:"Mot", youtube:"https://www.youtube.com/embed/9o2FhH1wK7s", premium:true},
+{title:"Artik & Asti", youtube:"https://www.youtube.com/embed/G4k3y1Gk6kE", premium:false},
+{title:"Jakone", youtube:"https://www.youtube.com/embed/0W2zXw6cJ1o", premium:false}
+
+];
+
+const music = document.getElementById("music");
+const player = document.getElementById("player");
+
+tracks.forEach(t=>{
+
+let div=document.createElement("div");
+
+div.className="card";
+
+div.innerHTML = `
+<h3>${t.title}</h3>
+${t.premium ? '<div class="premium">PREMIUM</div>' : ''}
+<button>Play</button>
+`;
+
+div.onclick=()=>{
+
+if(t.premium){
+alert("Купите Premium");
+return;
+}
+
+player.src = t.youtube;
+
+}
+
+music.appendChild(div);
+
+});
+
+</script>
+
+</body>
+</html>
